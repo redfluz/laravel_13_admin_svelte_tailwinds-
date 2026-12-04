@@ -1,0 +1,530 @@
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
+/**
+* @see \App\Http\Controllers\MessageController::index
+* @see app/Http/Controllers/MessageController.php:22
+* @route '/messages'
+*/
+export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index.url(options),
+    method: 'get',
+})
+
+index.definition = {
+    methods: ["get","head"],
+    url: '/messages',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\MessageController::index
+* @see app/Http/Controllers/MessageController.php:22
+* @route '/messages'
+*/
+index.url = (options?: RouteQueryOptions) => {
+    return index.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\MessageController::index
+* @see app/Http/Controllers/MessageController.php:22
+* @route '/messages'
+*/
+index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::index
+* @see app/Http/Controllers/MessageController.php:22
+* @route '/messages'
+*/
+index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: index.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::index
+* @see app/Http/Controllers/MessageController.php:22
+* @route '/messages'
+*/
+const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: index.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::index
+* @see app/Http/Controllers/MessageController.php:22
+* @route '/messages'
+*/
+indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: index.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::index
+* @see app/Http/Controllers/MessageController.php:22
+* @route '/messages'
+*/
+indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: index.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+index.form = indexForm
+
+/**
+* @see \App\Http\Controllers\MessageController::show
+* @see app/Http/Controllers/MessageController.php:32
+* @route '/messages/{user}'
+*/
+export const show = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show.url(args, options),
+    method: 'get',
+})
+
+show.definition = {
+    methods: ["get","head"],
+    url: '/messages/{user}',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\MessageController::show
+* @see app/Http/Controllers/MessageController.php:32
+* @route '/messages/{user}'
+*/
+show.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { user: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+        args = { user: args.id }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            user: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        user: typeof args.user === 'object'
+        ? args.user.id
+        : args.user,
+    }
+
+    return show.definition.url
+            .replace('{user}', parsedArgs.user.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\MessageController::show
+* @see app/Http/Controllers/MessageController.php:32
+* @route '/messages/{user}'
+*/
+show.get = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show.url(args, options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::show
+* @see app/Http/Controllers/MessageController.php:32
+* @route '/messages/{user}'
+*/
+show.head = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: show.url(args, options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::show
+* @see app/Http/Controllers/MessageController.php:32
+* @route '/messages/{user}'
+*/
+const showForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: show.url(args, options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::show
+* @see app/Http/Controllers/MessageController.php:32
+* @route '/messages/{user}'
+*/
+showForm.get = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: show.url(args, options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::show
+* @see app/Http/Controllers/MessageController.php:32
+* @route '/messages/{user}'
+*/
+showForm.head = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: show.url(args, {
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+show.form = showForm
+
+/**
+* @see \App\Http\Controllers\MessageController::send
+* @see app/Http/Controllers/MessageController.php:46
+* @route '/messages/{user}/send'
+*/
+export const send = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: send.url(args, options),
+    method: 'post',
+})
+
+send.definition = {
+    methods: ["post"],
+    url: '/messages/{user}/send',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\MessageController::send
+* @see app/Http/Controllers/MessageController.php:46
+* @route '/messages/{user}/send'
+*/
+send.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { user: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+        args = { user: args.id }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            user: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        user: typeof args.user === 'object'
+        ? args.user.id
+        : args.user,
+    }
+
+    return send.definition.url
+            .replace('{user}', parsedArgs.user.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\MessageController::send
+* @see app/Http/Controllers/MessageController.php:46
+* @route '/messages/{user}/send'
+*/
+send.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: send.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::send
+* @see app/Http/Controllers/MessageController.php:46
+* @route '/messages/{user}/send'
+*/
+const sendForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: send.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::send
+* @see app/Http/Controllers/MessageController.php:46
+* @route '/messages/{user}/send'
+*/
+sendForm.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: send.url(args, options),
+    method: 'post',
+})
+
+send.form = sendForm
+
+/**
+* @see \App\Http\Controllers\MessageController::markAsRead
+* @see app/Http/Controllers/MessageController.php:65
+* @route '/messages/{user}/mark-read'
+*/
+export const markAsRead = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: markAsRead.url(args, options),
+    method: 'post',
+})
+
+markAsRead.definition = {
+    methods: ["post"],
+    url: '/messages/{user}/mark-read',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\MessageController::markAsRead
+* @see app/Http/Controllers/MessageController.php:65
+* @route '/messages/{user}/mark-read'
+*/
+markAsRead.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { user: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+        args = { user: args.id }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            user: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        user: typeof args.user === 'object'
+        ? args.user.id
+        : args.user,
+    }
+
+    return markAsRead.definition.url
+            .replace('{user}', parsedArgs.user.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\MessageController::markAsRead
+* @see app/Http/Controllers/MessageController.php:65
+* @route '/messages/{user}/mark-read'
+*/
+markAsRead.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: markAsRead.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::markAsRead
+* @see app/Http/Controllers/MessageController.php:65
+* @route '/messages/{user}/mark-read'
+*/
+const markAsReadForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: markAsRead.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::markAsRead
+* @see app/Http/Controllers/MessageController.php:65
+* @route '/messages/{user}/mark-read'
+*/
+markAsReadForm.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: markAsRead.url(args, options),
+    method: 'post',
+})
+
+markAsRead.form = markAsReadForm
+
+/**
+* @see \App\Http\Controllers\MessageController::destroy
+* @see app/Http/Controllers/MessageController.php:72
+* @route '/messages/{message}'
+*/
+export const destroy = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: destroy.url(args, options),
+    method: 'delete',
+})
+
+destroy.definition = {
+    methods: ["delete"],
+    url: '/messages/{message}',
+} satisfies RouteDefinition<["delete"]>
+
+/**
+* @see \App\Http\Controllers\MessageController::destroy
+* @see app/Http/Controllers/MessageController.php:72
+* @route '/messages/{message}'
+*/
+destroy.url = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { message: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+        args = { message: args.id }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            message: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        message: typeof args.message === 'object'
+        ? args.message.id
+        : args.message,
+    }
+
+    return destroy.definition.url
+            .replace('{message}', parsedArgs.message.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\MessageController::destroy
+* @see app/Http/Controllers/MessageController.php:72
+* @route '/messages/{message}'
+*/
+destroy.delete = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: destroy.url(args, options),
+    method: 'delete',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::destroy
+* @see app/Http/Controllers/MessageController.php:72
+* @route '/messages/{message}'
+*/
+const destroyForm = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: destroy.url(args, {
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'DELETE',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::destroy
+* @see app/Http/Controllers/MessageController.php:72
+* @route '/messages/{message}'
+*/
+destroyForm.delete = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: destroy.url(args, {
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'DELETE',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'post',
+})
+
+destroy.form = destroyForm
+
+/**
+* @see \App\Http\Controllers\MessageController::destroyConversation
+* @see app/Http/Controllers/MessageController.php:94
+* @route '/messages/{user}/conversation'
+*/
+export const destroyConversation = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: destroyConversation.url(args, options),
+    method: 'delete',
+})
+
+destroyConversation.definition = {
+    methods: ["delete"],
+    url: '/messages/{user}/conversation',
+} satisfies RouteDefinition<["delete"]>
+
+/**
+* @see \App\Http\Controllers\MessageController::destroyConversation
+* @see app/Http/Controllers/MessageController.php:94
+* @route '/messages/{user}/conversation'
+*/
+destroyConversation.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { user: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+        args = { user: args.id }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            user: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        user: typeof args.user === 'object'
+        ? args.user.id
+        : args.user,
+    }
+
+    return destroyConversation.definition.url
+            .replace('{user}', parsedArgs.user.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\MessageController::destroyConversation
+* @see app/Http/Controllers/MessageController.php:94
+* @route '/messages/{user}/conversation'
+*/
+destroyConversation.delete = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: destroyConversation.url(args, options),
+    method: 'delete',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::destroyConversation
+* @see app/Http/Controllers/MessageController.php:94
+* @route '/messages/{user}/conversation'
+*/
+const destroyConversationForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: destroyConversation.url(args, {
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'DELETE',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\MessageController::destroyConversation
+* @see app/Http/Controllers/MessageController.php:94
+* @route '/messages/{user}/conversation'
+*/
+destroyConversationForm.delete = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: destroyConversation.url(args, {
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'DELETE',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'post',
+})
+
+destroyConversation.form = destroyConversationForm
+
+const MessageController = { index, show, send, markAsRead, destroy, destroyConversation }
+
+export default MessageController
